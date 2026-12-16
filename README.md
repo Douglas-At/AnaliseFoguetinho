@@ -2,6 +2,8 @@
 
 Parte 2 de [Análise sobre "estratégia" de apostas](https://medium.com/@douglasmasouza7/an%C3%A1lise-sobre-estrat%C3%A9gia-de-apostas-68f6a0fd14e0) ([repo da parte 1](https://github.com/Douglas-At/AnaliseRoleta)).
 
+Artigo: [Coloquei 1 milhão de jogadores no foguetinho: 70% ganharam, e a casa lucrou mesmo assim](https://medium.com/@douglasmasouza7/coloquei-1-milh%C3%A3o-de-jogadores-no-foguetinho-70-ganharam-e-a-casa-lucrou-mesmo-assim-02132b0cc0a5).
+
 Simulador online: **https://foguetinho.163.176.216.227.sslip.io**. Jogue o crash como apostador (Martingale, D'Alembert ou aposta fixa) ou como dono da casa, e tente não quebrar.
 
 ## O que tem aqui
