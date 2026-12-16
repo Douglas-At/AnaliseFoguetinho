@@ -50,28 +50,26 @@ return ((100 * e - h) // (e - h)) / 100.0   # arredonda PARA BAIXO</pre>
 <li><strong>O arredondamento é sempre para baixo</strong> e a fórmula tem um "99" no lugar de "100". Isso tira até mais 1%.</li>
 </ul>
 <p>Fazendo a conta, a chance de o foguete chegar em um multiplicador x é <strong>P(x) = 32/33 × 99/(100x − 1)</strong>. Em um jogo justo, essa chance seria 1/x. Conferi a fórmula contra 500 mil rodadas reais:</p>
-<table>
-<tr><th>Saque em</th><th>Chega (real)</th><th>Chega (fórmula)</th><th>Retorno por R$ 1</th></tr>
-<tr><td>1,01x</td><td>96,02%</td><td>96,00%</td><td>−3,0%</td></tr>
-<tr><td>1,5x</td><td>64,51%</td><td>64,43%</td><td>−3,4%</td></tr>
-<tr><td>2x</td><td>48,32%</td><td>48,24%</td><td>−3,5%</td></tr>
-<tr><td>10x</td><td>9,66%</td><td>9,61%</td><td>−3,9%</td></tr>
-<tr><td>1000x</td><td>0,097%</td><td>0,096%</td><td>−4,0%</td></tr>
-</table>
+<pre>Saque em  Chega (real)  Chega (fórmula)  Retorno por R$ 1
+--------  ------------  ---------------  ----------------
+1,01x     96,02%        96,00%           −3,0%
+1,5x      64,51%        64,43%           −3,4%
+2x        48,32%        48,24%           −3,5%
+10x       9,66%         9,61%            −3,9%
+1000x     0,097%        0,096%           −4,0%</pre>
 <img src="https://foguetinho.163.176.216.227.sslip.io/graficos/1_margem.png" alt="Retorno esperado para cada alvo de saque: sempre negativo, entre −3% e −4%">
 <p><strong>Resultado: H1 confirmada.</strong> A margem vai de 3% (sacando cedo) a 4% (sacando tarde). Nos alvos altos a curva real oscila, porque são poucos acertos na amostra. Isso é ruído, não uma brecha.</p>
 
 <h2>Estudo 2: 1 milhão de jogadores no Martingale (H2)</h2>
 <p>Simulei <strong>1.000.000 de jogadores</strong>. Cada um começa com banca de R$ 100 e aposta inicial de R$ 0,10, saca sempre em 2x e joga 500 rodadas (umas 2 horas). Ele dobra a aposta a cada derrota e para quando não consegue cobrir a próxima. Com R$ 100, ele aguenta 9 derrotas seguidas.</p>
-<table>
-<tr><th></th><th>Martingale</th><th>Aposta fixa (R$ 0,10)</th></tr>
-<tr><td>Terminaram no lucro</td><td><strong>69,5%</strong></td><td>20,3%</td></tr>
-<tr><td>Quebraram</td><td>30,2%</td><td>0%</td></tr>
-<tr><td>Resultado mediano</td><td><strong>+R$ 23,40</strong></td><td>−R$ 1,80</td></tr>
-<tr><td>Resultado médio</td><td><strong>−R$ 8,14</strong></td><td>−R$ 1,76</td></tr>
-<tr><td>Volume apostado</td><td>R$ 231 milhões</td><td>R$ 50 milhões</td></tr>
-<tr><td><strong>Lucro da casa ÷ volume</strong></td><td><strong>3,52%</strong></td><td><strong>3,51%</strong></td></tr>
-</table>
+<pre>                        Martingale      Aposta fixa (R$ 0,10)
+----------------------  --------------  ---------------------
+Terminaram no lucro     69,5%           20,3%
+Quebraram               30,2%           0%
+Resultado mediano       +R$ 23,40       −R$ 1,80
+Resultado médio         −R$ 8,14        −R$ 1,76
+Volume apostado         R$ 231 milhões  R$ 50 milhões
+Lucro da casa ÷ volume  3,52%           3,51%</pre>
 <img src="https://foguetinho.163.176.216.227.sslip.io/graficos/2_jogadores.png" alt="Distribuição dos resultados: a maioria ganha cerca de R$ 23, 30% perdem de R$ 50 a R$ 100">
 <p>Este é o gráfico que explica por que o Martingale vende tão bem. <strong>7 em cada 10 jogadores saem no lucro</strong>: são esses que gravam vídeo e mandam print no grupo. <strong>3 em cada 10 perdem de R$ 50 a R$ 100</strong>, e esses não gravam vídeo. Somando todo mundo, dá exatamente a margem da casa.</p>
 <p>Tem um detalhe pior: o Martingale faz o jogador <strong>apostar 4,6 vezes mais dinheiro</strong>. Como a casa leva 3,5% de cada real apostado, quem usa Martingale perde em média 4,6 vezes mais do que quem aposta valor fixo.</p>
@@ -86,24 +84,22 @@ return ((100 * e - h) // (e - h)) / 100.0   # arredonda PARA BAIXO</pre>
 </ul>
 <p>Isso dá uns R$ 15 mil apostados por rodada. A casa começa com <strong>R$ 1 milhão</strong> e joga <strong>100 mil rodadas</strong> (umas duas semanas). Repeti para 1.000 casas:</p>
 <img src="https://foguetinho.163.176.216.227.sslip.io/graficos/3_casa.png" alt="Lucro acumulado de casas em quatro cenários: sem margem, sem teto, com margem e com margem e teto">
-<table>
-<tr><th>Cenário</th><th>Casas que quebraram</th></tr>
-<tr><td>Sem margem, sem teto (jogo justo)</td><td><strong>92%</strong></td></tr>
-<tr><td>Sem margem, teto de lucro de R$ 10 mil por aposta</td><td>86%</td></tr>
-<tr><td>Com margem, sem teto</td><td><strong>36%</strong></td></tr>
-<tr><td>Com margem e teto de R$ 10 mil por aposta</td><td><strong>3,5%</strong></td></tr>
-</table>
+<pre>Cenário                                            Casas que quebraram
+-------------------------------------------------  -------------------
+Sem margem, sem teto (jogo justo)                  92%
+Sem margem, teto de lucro de R$ 10 mil por aposta  86%
+Com margem, sem teto                               36%
+Com margem e teto de R$ 10 mil por aposta          3,5%</pre>
 <p><strong>Resultado: H3 confirmada.</strong> Jogo justo quebra a casa, porque sem margem o caixa é um passeio aleatório. Mesmo com 4% de vantagem, <strong>mais de 1 em cada 3 casas quebrou</strong>: bastam uma ou duas rodadas acima de 500x logo no começo, antes de a margem formar um colchão. Com margem e teto juntos, a quebra cai para 3,5%, e o lucro mediano das sobreviventes é de uns R$ 52 milhões em duas semanas. É por isso que todo site tem lucro máximo por aposta.</p>
 
 <h2>Estudo 4: a fórmula do dono (H4)</h2>
 <p>Existe uma conta clássica para o risco de ruína de quem tem vantagem: <strong>risco de quebrar ≈ e<sup>−2μB/σ²</sup></strong>, onde μ é o lucro médio por rodada, σ é quanto uma rodada balança e B é a banca.</p>
-<table>
-<tr><th>Teto de lucro por aposta</th><th>μ / rodada</th><th>σ / rodada</th><th>Quebra (fórmula)</th><th>Quebra (simulado)</th><th>Banca para 0,1%</th></tr>
-<tr><td>Sem teto</td><td>R$ 545</td><td>R$ 32.956</td><td>36,7%</td><td>36,2%</td><td>R$ 6,9 mi</td></tr>
-<tr><td>R$ 100 mil</td><td>R$ 523</td><td>R$ 19.876</td><td>7,1%</td><td>7,5%</td><td>R$ 2,6 mi</td></tr>
-<tr><td>R$ 10 mil</td><td>R$ 534</td><td>R$ 17.834</td><td>3,5%</td><td>5,1%</td><td>R$ 2,1 mi</td></tr>
-<tr><td>R$ 1 mil</td><td>R$ 526</td><td>R$ 16.171</td><td>1,8%</td><td>2,1%</td><td>R$ 1,7 mi</td></tr>
-</table>
+<pre>Teto de lucro por aposta  μ / rodada  σ / rodada  Quebra (fórmula)  Quebra (simulado)  Banca para 0,1%
+------------------------  ----------  ----------  ----------------  -----------------  ---------------
+Sem teto                  R$ 545      R$ 32.956   36,7%             36,2%              R$ 6,9 mi
+R$ 100 mil                R$ 523      R$ 19.876   7,1%              7,5%               R$ 2,6 mi
+R$ 10 mil                 R$ 534      R$ 17.834   3,5%              5,1%               R$ 2,1 mi
+R$ 1 mil                  R$ 526      R$ 16.171   1,8%              2,1%               R$ 1,7 mi</pre>
 <p>Repare na escala: <strong>a casa ganha R$ 545 por rodada em média, mas uma rodada balança R$ 33 mil</strong>. Em uma rodada isolada, a casa está praticamente jogando cara ou coroa. Ela só tem 95% de certeza de estar no lucro depois de umas 15 mil rodadas (uns 2 dias). Com teto de R$ 1 mil, esse prazo cai para umas 4 mil rodadas (umas 13 horas).</p>
 <p><strong>Resultado: H4 confirmada.</strong> A fórmula acompanha a simulação, e mostra as quatro alavancas do dono:</p>
 <ol>
