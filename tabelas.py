@@ -1,4 +1,4 @@
-"""Tabelas do estudo como PNG (o import do Medium descarta <table> e achata <pre>). Números de resultado.txt."""
+"""Tabelas e trechos de código do estudo como PNG (o import do Medium descarta <table> e achata <pre>). Números de resultado.txt."""
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -37,3 +37,17 @@ for nome, linhas in TABELAS.items():
         if r == 0: cel.set_text_props(weight="bold"); cel.set_facecolor("#f2f2f2")
     fig.savefig(OUT / f"{nome}.png", dpi=150, bbox_inches="tight", pad_inches=0.1); plt.close(fig)
     print(nome, "|".join(" / ".join(l) for l in linhas))   # alt text
+
+CODIGO = {
+    "c1_errata": "if alvo >= i:   # errado: conta vitória quando o foguete CAI antes de 2x\n"
+                 "if i >= alvo:   # certo: ganha quando o foguete CHEGA em 2x",
+    "c2_formula": "if int(h, 16) % 33 == 0:\n"
+                  "    return 1.0                              # 1 em cada 33 rodadas explode na hora\n"
+                  "h = int(h[:13], 16)\n"
+                  "return ((100 * e - h) // (e - h)) / 100.0   # arredonda PARA BAIXO",
+}
+for nome, txt in CODIGO.items():
+    fig = plt.figure(figsize=(9, 0.32 * (txt.count("\n") + 1) + 0.3))
+    fig.patch.set_facecolor("#f4f4f4")
+    fig.text(0.02, 0.5, txt, family="monospace", fontsize=12, va="center")
+    fig.savefig(OUT / f"{nome}.png", dpi=150, facecolor=fig.get_facecolor()); plt.close(fig)

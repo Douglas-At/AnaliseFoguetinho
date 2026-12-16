@@ -34,16 +34,12 @@ a{color:#257de0}
 
 <h2>Antes: uma errata</h2>
 <p>Revendo o notebook de 2024, achei um erro meu. No Martingale do crash, a condição de vitória estava invertida:</p>
-<p><code>if alvo &gt;= i:   # errado: conta vitória quando o foguete CAI antes de 2x</code></p>
-<p><code>if i &gt;= alvo:   # certo: ganha quando o foguete CHEGA em 2x</code></p>
+<img src="https://foguetinho.163.176.216.227.sslip.io/graficos/c1_errata.png" alt="Código: if alvo &gt;= i:   # errado: conta vitória quando o foguete CAI antes de 2x | if i &gt;= alvo:   # certo: ganha quando o foguete CHEGA em 2x">
 <p>A conclusão não muda, porque Martingale sem limite de banca termina no lucro para qualquer lado em que se aposte. Mas os números mudam. Nas mesmas 500 mil rodadas reais, a pior sequência foi de <strong>18 rodadas seguidas abaixo de 2x</strong>, e a maior aposta necessária seria <strong>R$ 2.621,44</strong>, não R$ 1.310,72. Com banca de R$ 1.000 e aposta inicial de R$ 0,01, o jogador quebra na rodada 19.156. Com uma rodada a cada 12 segundos, isso dá umas <strong>64 horas de jogo</strong>.</p>
 
 <h2>Estudo 1: de onde vem a margem da casa (H1)</h2>
 <p>O crash é "provably fair": cada resultado sai de um hash, e dá para recalcular tudo. A função publicada pelo site é esta:</p>
-<p><code>if int(h, 16) % 33 == 0:</code></p>
-<p><code>    return 1.0                              # 1 em cada 33 rodadas explode na hora</code></p>
-<p><code>h = int(h[:13], 16)</code></p>
-<p><code>return ((100 * e - h) // (e - h)) / 100.0   # arredonda PARA BAIXO</code></p>
+<img src="https://foguetinho.163.176.216.227.sslip.io/graficos/c2_formula.png" alt="Código: if int(h, 16) % 33 == 0: | return 1.0                              # 1 em cada 33 rodadas explode na hora | h = int(h[:13], 16) | return ((100 * e - h) // (e - h)) / 100.0   # arredonda PARA BAIXO">
 <p>A margem está em dois detalhes:</p>
 <ul>
 <li><strong>1 rodada em cada 33 explode em 1.00x</strong>, e todo mundo perde. Isso tira 3,03% de qualquer aposta.</li>
