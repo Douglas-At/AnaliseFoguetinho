@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foguetinho com 1 milhão de jogadores: a margem da casa, o Martingale e como o dono não quebra</title>
+<meta name="description" content="Parte 2: de onde vem a vantagem da casa no crash, por que 70% dos jogadores de Martingale saem no lucro e mesmo assim a casa leva 3,5%, e por que até a casa pode quebrar.">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:18px/1.65 Georgia,"Times New Roman",serif;background:Canvas;color:CanvasText}
+article{max-width:720px;margin:0 auto;padding:32px 18px 80px}
+h1{font:700 2rem/1.2 system-ui,sans-serif} h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin-top:2em} h3{font:600 1.1rem system-ui,sans-serif}
+img{max-width:100%;height:auto;border-radius:6px}
+table{border-collapse:collapse;width:100%;font:15px system-ui,sans-serif;margin:1em 0} th,td{border-bottom:1px solid #8884;padding:6px;text-align:left}
+code,pre{font:14px ui-monospace,Consolas,monospace} pre{background:#8881;padding:12px;border-radius:6px;overflow:auto}
+blockquote{border-left:4px solid #8886;margin:1em 0;padding:.2em 1em;color:GrayText}
+a{color:#257de0}
+</style>
+</head>
+<body>
+<article>
+<h1>Foguetinho com 1 milhão de jogadores: a margem da casa, o Martingale e como o dono não quebra</h1>
+<p><em>Continuação de <a href="https://medium.com/@douglasmasouza7/an%C3%A1lise-sobre-estrat%C3%A9gia-de-apostas-68f6a0fd14e0">Análise sobre "estratégia" de apostas</a>. Simulador para testar você mesmo: <a href="https://foguetinho.163.176.216.227.sslip.io">foguetinho.163.176.216.227.sslip.io</a>. Código: <a href="https://github.com/Douglas-At/AnaliseFoguetinho">github.com/Douglas-At/AnaliseFoguetinho</a>.</em></p>
+
+<p>No primeiro texto eu mostrei que o Martingale até dá lucro durante um tempo, mas uma hora quebra a banca, e que o valor esperado de qualquer aposta no crash é negativo. A conclusão foi: "a casa sempre ganha". Só que essa frase esconde duas perguntas: <strong>de onde exatamente vem a vantagem da casa?</strong> E, <strong>se a casa sempre ganha, por que tem casa que quebra?</strong> Desta vez coloquei 1 milhão de jogadores para jogar e depois me sentei do outro lado da mesa.</p>
+
+<h2>Hipóteses</h2>
+<ol>
+<li><strong>H1:</strong> a vantagem da casa está escrita na fórmula do jogo, e nenhum alvo de saque escapa dela.</li>
+<li><strong>H2:</strong> o Martingale faz a maioria dos jogadores ganhar, mas a soma de todos eles dá exatamente a margem da casa.</li>
+<li><strong>H3:</strong> ter vantagem não basta: uma casa sem limite de prêmio pode quebrar.</li>
+<li><strong>H4:</strong> o risco de quebrar da casa segue uma fórmula simples, com alavancas que o dono controla.</li>
+</ol>
+
+<h2>Antes: uma errata</h2>
+<p>Revendo o notebook de 2024, achei um erro meu. No Martingale do crash, a condição de vitória estava invertida:</p>
+<pre>if alvo &gt;= i:   # errado: conta vitória quando o foguete CAI antes de 2x
+if i &gt;= alvo:   # certo: ganha quando o foguete CHEGA em 2x</pre>
+<p>A conclusão não muda, porque Martingale sem limite de banca termina no lucro para qualquer lado em que se aposte. Mas os números mudam. Nas mesmas 500 mil rodadas reais, a pior sequência foi de <strong>18 rodadas seguidas abaixo de 2x</strong>, e a maior aposta necessária seria <strong>R$ 2.621,44</strong>, não R$ 1.310,72. Com banca de R$ 1.000 e aposta inicial de R$ 0,01, o jogador quebra na rodada 19.156. Com uma rodada a cada 12 segundos, isso dá umas <strong>64 horas de jogo</strong>.</p>
+
+<h2>Estudo 1: de onde vem a margem da casa (H1)</h2>
+<p>O crash é "provably fair": cada resultado sai de um hash, e dá para recalcular tudo. A função publicada pelo site é esta:</p>
+<pre>if int(h, 16) % 33 == 0:
+    return 1.0                              # 1 em cada 33 rodadas explode na hora
+h = int(h[:13], 16)
+return ((100 * e - h) // (e - h)) / 100.0   # arredonda PARA BAIXO</pre>
+<p>A margem está em dois detalhes:</p>
+<ul>
+<li><strong>1 rodada em cada 33 explode em 1.00x</strong>, e todo mundo perde. Isso tira 3,03% de qualquer aposta.</li>
+<li><strong>O arredondamento é sempre para baixo</strong> e a fórmula tem um "99" no lugar de "100". Isso tira até mais 1%.</li>
+</ul>
+<p>Fazendo a conta, a chance de o foguete chegar em um multiplicador x é <strong>P(x) = 32/33 × 99/(100x − 1)</strong>. Em um jogo justo, essa chance seria 1/x. Conferi a fórmula contra 500 mil rodadas reais:</p>
+<table>
+<tr><th>Saque em</th><th>Chega (real)</th><th>Chega (fórmula)</th><th>Retorno por R$ 1</th></tr>
+<tr><td>1,01x</td><td>96,02%</td><td>96,00%</td><td>−3,0%</td></tr>
+<tr><td>1,5x</td><td>64,51%</td><td>64,43%</td><td>−3,4%</td></tr>
+<tr><td>2x</td><td>48,32%</td><td>48,24%</td><td>−3,5%</td></tr>
+<tr><td>10x</td><td>9,66%</td><td>9,61%</td><td>−3,9%</td></tr>
+<tr><td>1000x</td><td>0,097%</td><td>0,096%</td><td>−4,0%</td></tr>
+</table>
+<img src="https://foguetinho.163.176.216.227.sslip.io/graficos/1_margem.png" alt="Retorno esperado para cada alvo de saque: sempre negativo, entre −3% e −4%">
+<p><strong>Resultado: H1 confirmada.</strong> A margem vai de 3% (sacando cedo) a 4% (sacando tarde). Nos alvos altos a curva real oscila, porque são poucos acertos na amostra. Isso é ruído, não uma brecha.</p>
+
+<h2>Estudo 2: 1 milhão de jogadores no Martingale (H2)</h2>
+<p>Simulei <strong>1.000.000 de jogadores</strong>. Cada um começa com banca de R$ 100 e aposta inicial de R$ 0,10, saca sempre em 2x e joga 500 rodadas (umas 2 horas). Ele dobra a aposta a cada derrota e para quando não consegue cobrir a próxima. Com R$ 100, ele aguenta 9 derrotas seguidas.</p>
+<table>
+<tr><th></th><th>Martingale</th><th>Aposta fixa (R$ 0,10)</th></tr>
+<tr><td>Terminaram no lucro</td><td><strong>69,5%</strong></td><td>20,3%</td></tr>
+<tr><td>Quebraram</td><td>30,2%</td><td>0%</td></tr>
+<tr><td>Resultado mediano</td><td><strong>+R$ 23,40</strong></td><td>−R$ 1,80</td></tr>
+<tr><td>Resultado médio</td><td><strong>−R$ 8,14</strong></td><td>−R$ 1,76</td></tr>
+<tr><td>Volume apostado</td><td>R$ 231 milhões</td><td>R$ 50 milhões</td></tr>
+<tr><td><strong>Lucro da casa ÷ volume</strong></td><td><strong>3,52%</strong></td><td><strong>3,51%</strong></td></tr>
+</table>
+<img src="https://foguetinho.163.176.216.227.sslip.io/graficos/2_jogadores.png" alt="Distribuição dos resultados: a maioria ganha cerca de R$ 23, 30% perdem de R$ 50 a R$ 100">
+<p>Este é o gráfico que explica por que o Martingale vende tão bem. <strong>7 em cada 10 jogadores saem no lucro</strong>: são esses que gravam vídeo e mandam print no grupo. <strong>3 em cada 10 perdem de R$ 50 a R$ 100</strong>, e esses não gravam vídeo. Somando todo mundo, dá exatamente a margem da casa.</p>
+<p>Tem um detalhe pior: o Martingale faz o jogador <strong>apostar 4,6 vezes mais dinheiro</strong>. Como a casa leva 3,5% de cada real apostado, quem usa Martingale perde em média 4,6 vezes mais do que quem aposta valor fixo.</p>
+<p><strong>Resultado: H2 confirmada.</strong> A estratégia não muda a margem. Ela troca "perder um pouco quase sempre" por "ganhar um pouco quase sempre e às vezes perder tudo".</p>
+
+<h2>Estudo 3: sentando na cadeira do dono (H3)</h2>
+<p>Ter vantagem garante o lucro na média. Não garante sobreviver até a média aparecer. E o crash tem uma particularidade: <strong>todo mundo joga a mesma rodada</strong>. Na roleta com mil mesas, o azar de uma mesa é compensado pelas outras. No crash, se o foguete vai a 800x, todo mundo que mirou alto ganha ao mesmo tempo. Mil jogadores na mesma rodada se comportam como um jogador só, gigante.</p>
+<p>Montei uma rodada típica (os números são inventados, mas plausíveis):</p>
+<ul>
+<li>1.000 apostadores com aposta mediana de R$ 10: metade sacando entre 1,1x e 2x, 35% entre 2x e 10x, 14% entre 10x e 100x e 1% entre 100x e 1000x;</li>
+<li>uma baleia apostando R$ 1.000 em 500x.</li>
+</ul>
+<p>Isso dá uns R$ 15 mil apostados por rodada. A casa começa com <strong>R$ 1 milhão</strong> e joga <strong>100 mil rodadas</strong> (umas duas semanas). Repeti para 1.000 casas:</p>
+<img src="https://foguetinho.163.176.216.227.sslip.io/graficos/3_casa.png" alt="Lucro acumulado de casas em quatro cenários: sem margem, sem teto, com margem e com margem e teto">
+<table>
+<tr><th>Cenário</th><th>Casas que quebraram</th></tr>
+<tr><td>Sem margem, sem teto (jogo justo)</td><td><strong>92%</strong></td></tr>
+<tr><td>Sem margem, teto de lucro de R$ 10 mil por aposta</td><td>86%</td></tr>
+<tr><td>Com margem, sem teto</td><td><strong>36%</strong></td></tr>
+<tr><td>Com margem e teto de R$ 10 mil por aposta</td><td><strong>3,5%</strong></td></tr>
+</table>
+<p><strong>Resultado: H3 confirmada.</strong> Jogo justo quebra a casa, porque sem margem o caixa é um passeio aleatório. Mesmo com 4% de vantagem, <strong>mais de 1 em cada 3 casas quebrou</strong>: bastam uma ou duas rodadas acima de 500x logo no começo, antes de a margem formar um colchão. Com margem e teto juntos, a quebra cai para 3,5%, e o lucro mediano das sobreviventes é de uns R$ 52 milhões em duas semanas. É por isso que todo site tem lucro máximo por aposta.</p>
+
+<h2>Estudo 4: a fórmula do dono (H4)</h2>
+<p>Existe uma conta clássica para o risco de ruína de quem tem vantagem: <strong>risco de quebrar ≈ e<sup>−2μB/σ²</sup></strong>, onde μ é o lucro médio por rodada, σ é quanto uma rodada balança e B é a banca.</p>
+<table>
+<tr><th>Teto de lucro por aposta</th><th>μ / rodada</th><th>σ / rodada</th><th>Quebra (fórmula)</th><th>Quebra (simulado)</th><th>Banca para 0,1%</th></tr>
+<tr><td>Sem teto</td><td>R$ 545</td><td>R$ 32.956</td><td>36,7%</td><td>36,2%</td><td>R$ 6,9 mi</td></tr>
+<tr><td>R$ 100 mil</td><td>R$ 523</td><td>R$ 19.876</td><td>7,1%</td><td>7,5%</td><td>R$ 2,6 mi</td></tr>
+<tr><td>R$ 10 mil</td><td>R$ 534</td><td>R$ 17.834</td><td>3,5%</td><td>5,1%</td><td>R$ 2,1 mi</td></tr>
+<tr><td>R$ 1 mil</td><td>R$ 526</td><td>R$ 16.171</td><td>1,8%</td><td>2,1%</td><td>R$ 1,7 mi</td></tr>
+</table>
+<p>Repare na escala: <strong>a casa ganha R$ 545 por rodada em média, mas uma rodada balança R$ 33 mil</strong>. Em uma rodada isolada, a casa está praticamente jogando cara ou coroa. Ela só tem 95% de certeza de estar no lucro depois de umas 15 mil rodadas (uns 2 dias). Com teto de R$ 1 mil, esse prazo cai para umas 4 mil rodadas (umas 13 horas).</p>
+<p><strong>Resultado: H4 confirmada.</strong> A fórmula acompanha a simulação, e mostra as quatro alavancas do dono:</p>
+<ol>
+<li><strong>Margem:</strong> o 1/33 e o arredondamento. Não dá para subir muito, senão o jogador vai para o concorrente.</li>
+<li><strong>Volume:</strong> mais rodadas e mais apostas. Por isso existem bônus, cashback e afiliados: tudo isso vira volume, e volume vira 3,5%.</li>
+<li><strong>Teto:</strong> corta exatamente as rodadas que matam a casa. Sites que usam banca de investidores, como o Bustabit, definem o teto como um pedaço da banca atual, a mesma ideia do critério de Kelly.</li>
+<li><strong>Banca:</strong> sem teto, seriam necessários quase R$ 7 milhões para a quebra ficar em 0,1%. Com teto, R$ 1,7 milhão basta.</li>
+</ol>
+<p>A casa tem que fazer gestão de banca, exatamente o que o Martingale ignora. A diferença é que ela tem a matemática a favor.</p>
+
+<h2>Conclusões</h2>
+<ul>
+<li>A vantagem da casa no crash é de <strong>3% a 4%</strong>, e está escrita no código.</li>
+<li>Com 1 milhão de jogadores no Martingale, <strong>70% saem no lucro e mesmo assim a casa leva 3,52% de tudo</strong>. A estratégia só concentra a perda em poucos jogadores e faz todo mundo apostar mais.</li>
+<li><strong>A casa também pode quebrar.</strong> Sem teto de lucro, uma em cada três quebrou, mesmo com vantagem. O que protege o dono é margem, volume, teto e banca.</li>
+</ul>
+<p>Aposte por diversão, se for apostar. A única estratégia que ganha no longo prazo é ser a casa, e até ela precisa de teto. Teste você mesmo, como apostador ou como dono: <a href="https://foguetinho.163.176.216.227.sslip.io">foguetinho.163.176.216.227.sslip.io</a>.</p>
+
+<h3>Premissas e limites</h3>
+<ul>
+<li>Uma rodada a cada 12 segundos.</li>
+<li>A plateia do estudo 3 é inventada e é sempre a mesma em todas as rodadas.</li>
+<li>O teto é um valor fixo em reais e corta a aposta no momento em que ela é feita. Sites reais costumam usar uma porcentagem da banca atual.</li>
+<li>Jogadores do estudo 2 são independentes entre si. Para o resultado de cada um, tanto faz se jogaram na mesma rodada.</li>
+<li>Tudo é reproduzível com <code>python foguetinho.py</code> no repositório.</li>
+</ul>
+<p><em>Desenvolvido com auxílio de inteligência artificial (Claude).</em></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,37 @@
+== 1. MARGEM (500 mil rodadas reais) ==
+alvo    1.01x  chega 96.016% (fórmula 96.000%)  EV real -3.02%  EV fórmula -3.04%
+alvo     1.5x  chega 64.513% (fórmula 64.430%)  EV real -3.23%  EV fórmula -3.36%
+alvo       2x  chega 48.315% (fórmula 48.241%)  EV real -3.37%  EV fórmula -3.52%
+alvo       3x  chega 32.185% (fórmula 32.107%)  EV real -3.44%  EV fórmula -3.68%
+alvo       5x  chega 19.228% (fórmula 19.238%)  EV real -3.86%  EV fórmula -3.81%
+alvo      10x  chega  9.656% (fórmula  9.610%)  EV real -3.44%  EV fórmula -3.90%
+alvo     100x  chega  1.001% (fórmula  0.960%)  EV real +0.12%  EV fórmula -3.99%
+alvo    1000x  chega  0.097% (fórmula  0.096%)  EV real -3.20%  EV fórmula -4.00%
+explodiu em 1.00x: 3.984% (1/33 + 32/33 * 1/100 = 4.000%)
+
+== ERRATA do artigo de 2024 (Martingale 2x, base 0,01, 500 mil rodadas) ==
+código antigo (alvo >= i): (2595.7900000002137, 1310.72)
+corrigido (i >= alvo):     saldo 2415.77  maior aposta 2621.44  (sem limite de banca)
+maior sequência abaixo de 2x: 18
+banca de R$1000: quebra na rodada 19,156 (64 h a 12 s/rodada), saldo 436.60, precisava apostar 655.36
+
+== 2. 1,000,000 JOGADORES, 500 rodadas, banca R$ 100,00, aposta inicial R$ 0,10, alvo 2x ==
+-- Martingale
+   no lucro 69.5% | quebraram 30.2% | mediana R$ 23,40 | média R$ -8,14
+   volume apostado R$ 231.054.043,80 | casa ganhou R$ 8.135.760,80 = 3.52% do volume (teoria 3.52%)
+-- Aposta fixa
+   no lucro 20.3% | quebraram 0.0% | mediana R$ -1,80 | média R$ -1,76
+   volume apostado R$ 50.000.000,00 | casa ganhou R$ 1.757.210,40 = 3.51% do volume (teoria 3.52%)
+
+== 3. A CASA: banca R$ 1.000.000,00, 100,000 rodadas (~2 semanas), 1000 casas simuladas ==
+Sem margem, sem teto           quebrou  91.8% | terminou no prejuízo  50.9% | lucro mediano das sobreviventes R$ 12.471.693,51
+Sem margem, teto 1% da banca   quebrou  86.4% | terminou no prejuízo  48.9% | lucro mediano das sobreviventes R$ 6.322.221,29
+Com margem, sem teto           quebrou  36.3% | terminou no prejuízo   0.0% | lucro mediano das sobreviventes R$ 56.335.346,71
+Com margem, teto 1% da banca   quebrou   3.5% | terminou no prejuízo   0.0% | lucro mediano das sobreviventes R$ 52.329.624,11
+
+== 4. QUANTO TETO A CASA AGUENTA (banca R$ 1 mi, 100 mil rodadas) ==
+teto/aposta     volume/rodada   μ/rodada     σ/rodada   ruína fórmula  ruína simulada  banca p/ ruína 0,1%
+      None     R$ 15.472,50    R$ 544,99   R$ 32.955,98      36.7%        36.2%      R$ 6.883.122,29
+    100000     R$ 14.672,90    R$ 522,83   R$ 19.876,10       7.1%         7.5%      R$ 2.609.799,95
+     10000     R$ 14.466,23    R$ 533,69   R$ 17.834,27       3.5%         5.1%      R$ 2.058.401,84
+      1000     R$ 14.137,87    R$ 526,22   R$ 16.171,06       1.8%         2.1%      R$ 1.716.377,16
