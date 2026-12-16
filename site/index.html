@@ -7,63 +7,80 @@
 <meta name="description" content="Simulador do jogo crash (foguetinho): teste o Martingale como apostador ou tente não quebrar como dono da casa.">
 <style>
 :root{
-  color-scheme:light;
-  --bg:#f6f6f4; --surface:#ffffff; --ink:#191919; --ink2:#666666; --line:#e2e2de;
-  --s1:#257de0; --s2:#f47230; --crit:#d03b3b; --ok:#008a17;
-}
-@media (prefers-color-scheme:dark){:root{
   color-scheme:dark;
-  --bg:#111111; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#2e2e2e;
-  --s1:#338ced; --s2:#e76624; --crit:#eb6263; --ok:#0aac23;
-}}
+  --bg:#0a0f1e; --surface:#121a2e; --surface2:#0e1526; --ink:#e9edf6; --ink2:#93a0b8; --line:#24304a;
+  --s1:#338ced; --s2:#e76624; --crit:#eb6263; --ok:#0aac23; --glow:#338ced33;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:1.9rem;line-height:1.2;margin:.2em 0}
-h2{font-size:1.25rem;margin:0 0 .6em}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;
+  background:radial-gradient(1200px 500px at 50% -120px,#1b2b55 0%,transparent 70%),
+    radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fff6 50%,transparent),
+    radial-gradient(1.5px 1.5px at 42% 8%,#fff7 50%,transparent),radial-gradient(1px 1px at 90% 34%,#fff5 50%,transparent),
+    radial-gradient(1px 1px at 25% 40%,#fff4 50%,transparent),radial-gradient(1.5px 1.5px at 62% 26%,#fff6 50%,transparent),var(--bg);
+  background-attachment:fixed;min-height:100vh}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
 a{color:var(--s1)}
-.sub{color:var(--ink2);margin:0 0 1em}
-.links{display:flex;gap:14px;flex-wrap:wrap;font-size:.95rem}
-.tabs{display:flex;gap:8px;margin:24px 0 16px}
-.tabs button{flex:1;padding:14px;font-size:1.05rem;font-weight:600;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer}
-.tabs button[aria-selected=true]{border-color:var(--s1);color:var(--s1)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.hero{text-align:center;padding:12px 0 8px}
+.kicker{display:inline-block;font-size:.85rem;color:var(--ink2);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--surface2)}
+.kicker:hover{color:var(--ink)}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:.4em 0 .25em;letter-spacing:-.02em}
+h1 .j{color:var(--s1)} h1 .c{color:var(--s2)}
+h2{font-size:1.15rem;margin:0 0 .7em}
+.sub{color:var(--ink2);margin:0 auto 1em;max-width:620px}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pill{color:var(--ink);text-decoration:none;font-size:.9rem;border:1px solid var(--line);border-radius:99px;padding:7px 14px;background:var(--surface)}
+.pill:hover{border-color:var(--s1)}
+.tabs{display:flex;gap:4px;margin:26px auto 18px;max-width:520px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:4px}
+.tabs button{flex:1;padding:11px;font:inherit;font-weight:600;border:0;background:transparent;color:var(--ink2);border-radius:99px;cursor:pointer;transition:.15s}
+.tabs button[aria-selected=true]{background:var(--s1);color:#fff;box-shadow:0 4px 18px var(--glow)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px #0004}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.85rem;color:var(--ink2);gap:4px}
-input,select{font:inherit;font-size:1rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.8rem;color:var(--ink2);gap:5px}
+input,select{font:inherit;font-size:1rem;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--s1);outline-offset:1px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-button.b{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:0;background:var(--s1);color:#fff;cursor:pointer}
+button.b{font:inherit;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:var(--s1);color:#fff;cursor:pointer;transition:transform .1s,filter .15s}
+button.b:hover:not(:disabled){filter:brightness(1.12)} button.b:active:not(:disabled){transform:scale(.98)}
 button.b.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button.b:disabled{opacity:.5;cursor:default}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
-.stat{border:1px solid var(--line);border-radius:10px;padding:10px}
-.stat b{display:block;font-size:1.15rem;overflow-wrap:anywhere}
-.stat span{font-size:.8rem;color:var(--ink2)}
-.rocket{display:flex;align-items:center;justify-content:center;gap:16px;height:120px;font-size:3.2rem;font-weight:700}
-.rocket.boom{color:var(--crit)} .rocket.win{color:var(--ok)}
-.msg{text-align:center;color:var(--ink2);min-height:1.5em}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
-.chip.w{border-color:var(--s1);color:var(--s1)} .chip.l{border-color:var(--s2);color:var(--s2)}
-.plot{position:relative;margin-top:14px}
+button.b:disabled{opacity:.45;cursor:default}
+button.big{width:100%;padding:15px;font-size:1.1rem;background:linear-gradient(135deg,#338ced,#5a6cf0);box-shadow:0 6px 22px var(--glow)}
+.game{display:grid;grid-template-columns:1fr 280px;gap:16px;padding:16px}
+@media (max-width:760px){.game{grid-template-columns:1fr}}
+.flight{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#0d1530,#0a1124);border:1px solid var(--line);min-height:320px}
+.flight canvas{position:absolute;inset:0;width:100%;height:100%}
+.mult{position:absolute;top:14px;left:0;right:0;text-align:center;font-size:clamp(2.6rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em;text-shadow:0 4px 30px #0008;pointer-events:none}
+.mult.boom{color:var(--crit)} .mult.win{color:var(--ok)}
+.flight .msg{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--ink2);font-size:.9rem;padding:0 12px}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.ctrl .row{display:flex;gap:8px} .ctrl .row button{flex:1}
+.chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;min-height:26px}
+.chip{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--surface2)}
+.chip.w{color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1)} .chip.l{color:var(--s2);box-shadow:inset 0 0 0 1px #e7662488}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.stat span{display:block;font-size:.75rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.stat b{display:block;font-size:1.3rem;overflow-wrap:anywhere}
+.plot{position:relative;margin-top:10px}
 .plot canvas{width:100%;height:260px;display:block}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:.8rem;padding:4px 8px;border-radius:6px;white-space:nowrap;display:none;transform:translate(-50%,-110%)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;padding:4px 8px;border-radius:6px;white-space:nowrap;display:none;transform:translate(-50%,-110%)}
 .vline{position:absolute;top:10px;bottom:28px;width:1px;background:var(--ink2);display:none;pointer-events:none}
 .legend{display:flex;gap:14px;font-size:.85rem;color:var(--ink2);margin-top:6px;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .note{font-size:.9rem;color:var(--ink2)}
-.warn{border-left:4px solid var(--s2);padding:8px 12px;background:var(--surface);border-radius:0 8px 8px 0;font-size:.9rem}
+.warn{border:1px solid #e7662455;padding:12px 16px;background:#e7662412;border-radius:12px;font-size:.9rem}
 details summary{cursor:pointer;color:var(--ink2);font-size:.9rem}
-table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right} th:first-child,td:first-child{text-align:left}
+footer{text-align:center}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<p class="sub">Parte 2 de <a href="https://medium.com/@douglasmasouza7/an%C3%A1lise-sobre-estrat%C3%A9gia-de-apostas-68f6a0fd14e0">Análise sobre "estratégia" de apostas</a></p>
-<h1>🚀 Foguetinho: jogador x dono da casa</h1>
-<p class="sub">Teste o Martingale com o mesmo sorteio do jogo real ou sente na cadeira do dono e tente não quebrar. Nenhum dinheiro de verdade.</p>
-<div class="links"><a href="estudo.html">📄 Estudo completo (hipóteses, testes e conclusões)</a><a href="https://github.com/Douglas-At/AnaliseFoguetinho">💻 Código no GitHub</a></div>
+<header class="hero">
+  <a class="kicker" href="https://medium.com/@douglasmasouza7/an%C3%A1lise-sobre-estrat%C3%A9gia-de-apostas-68f6a0fd14e0">Parte 2 de "Análise sobre estratégia de apostas" ↗</a>
+  <h1>🚀 Foguetinho: <span class="j">jogador</span> x <span class="c">dono da casa</span></h1>
+  <p class="sub">Teste o Martingale com o mesmo sorteio do jogo real ou sente na cadeira do dono e tente não quebrar. Nenhum dinheiro de verdade.</p>
+  <div class="links"><a class="pill" href="estudo.html">📄 Estudo completo</a><a class="pill" href="https://github.com/Douglas-At/AnaliseFoguetinho">💻 Código no GitHub</a></div>
+</header>
 
 <div class="tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="jog">🎲 Sou apostador</button>
@@ -72,9 +89,13 @@ table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1
 
 <!-- ================= APOSTADOR ================= -->
 <section id="jog">
-<div class="card">
-  <h2>Sua mesa</h2>
-  <div class="grid">
+<div class="card game">
+  <div class="flight">
+    <canvas id="j-voo" aria-hidden="true"></canvas>
+    <div class="mult" id="j-rocket" aria-live="polite">1.00x</div>
+    <p class="msg" id="j-msg">Aperte "Lançar" para começar.</p>
+  </div>
+  <aside class="ctrl">
     <label>Banca (R$)<input id="j-banca" type="number" value="100" min="1" step="1"></label>
     <label>Aposta inicial (R$)<input id="j-base" type="number" value="0.10" min="0.01" step="0.01"></label>
     <label>Sacar em (x)<input id="j-alvo" type="number" value="2" min="1.01" step="0.01"></label>
@@ -83,23 +104,21 @@ table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1
       <option value="dalembert">D'Alembert (+1 aposta quando perde)</option>
       <option value="fixa">Aposta fixa</option>
     </select></label>
-  </div>
-  <div class="rocket" id="j-rocket" aria-live="polite">1.00x</div>
-  <p class="msg" id="j-msg">Aperte "Lançar" para começar.</p>
-  <div class="btns">
-    <button class="b" id="j-1">Lançar 1 rodada</button>
-    <button class="b sec" id="j-100">Jogar 100 rodadas rápido</button>
-    <button class="b sec" id="j-reset">Recomeçar</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="j-saldo">–</b><span>saldo</span></div>
-    <div class="stat"><b id="j-res">–</b><span>lucro / prejuízo</span></div>
-    <div class="stat"><b id="j-prox">–</b><span>próxima aposta</span></div>
-    <div class="stat"><b id="j-rod">0</b><span>rodadas</span></div>
-    <div class="stat"><b id="j-maior">–</b><span>maior aposta até agora</span></div>
-    <div class="stat"><b id="j-seq">0</b><span>derrotas seguidas</span></div>
-  </div>
+    <button class="b big" id="j-1">🚀 Lançar</button>
+    <div class="row"><button class="b sec" id="j-100">+100 rápido</button><button class="b sec" id="j-reset">Recomeçar</button></div>
+  </aside>
   <div class="chips" id="j-chips" aria-label="últimas rodadas"></div>
+</div>
+<div class="stats">
+  <div class="stat"><span>Saldo</span><b id="j-saldo">–</b></div>
+  <div class="stat"><span>Lucro / prejuízo</span><b id="j-res">–</b></div>
+  <div class="stat"><span>Próxima aposta</span><b id="j-prox">–</b></div>
+  <div class="stat"><span>Rodadas</span><b id="j-rod">0</b></div>
+  <div class="stat"><span>Maior aposta</span><b id="j-maior">–</b></div>
+  <div class="stat"><span>Derrotas seguidas</span><b id="j-seq">0</b></div>
+</div>
+<div class="card">
+  <h2>Seu saldo, rodada a rodada</h2>
   <div class="plot"><canvas id="j-chart" aria-label="saldo por rodada"></canvas><div class="vline"></div><div class="tip"></div></div>
   <div class="legend"><span><i style="background:var(--s1)"></i>seu saldo</span><span><i style="background:var(--ink2)"></i>banca inicial</span></div>
 </div>
@@ -114,11 +133,11 @@ table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1
   <div class="btns"><button class="b" id="m-go">Simular</button></div>
   <div id="m-out" hidden>
     <div class="stats">
-      <div class="stat"><b id="m-lucro">–</b><span>saíram no lucro</span></div>
-      <div class="stat"><b id="m-quebra">–</b><span>quebraram</span></div>
-      <div class="stat"><b id="m-med">–</b><span>resultado mediano</span></div>
-      <div class="stat"><b id="m-media">–</b><span>resultado médio</span></div>
-      <div class="stat"><b id="m-casa">–</b><span>a casa levou, do total apostado</span></div>
+      <div class="stat"><span>saíram no lucro</span><b id="m-lucro">–</b></div>
+      <div class="stat"><span>quebraram</span><b id="m-quebra">–</b></div>
+      <div class="stat"><span>resultado mediano</span><b id="m-med">–</b></div>
+      <div class="stat"><span>resultado médio</span><b id="m-media">–</b></div>
+      <div class="stat"><span>a casa levou, do total apostado</span><b id="m-casa">–</b></div>
     </div>
     <div class="plot"><canvas id="m-chart" aria-label="distribuição dos resultados"></canvas><div class="tip"></div></div>
     <div class="legend"><span><i style="background:var(--s1)"></i>terminou no lucro</span><span><i style="background:var(--s2)"></i>terminou no prejuízo</span></div>
@@ -143,14 +162,14 @@ table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1
     <label>Rodadas (12 s cada)<select id="c-r"><option value="7200">7.200 (1 dia)</option><option value="50400">50.400 (1 semana)</option><option value="100000" selected>100.000 (~2 semanas)</option></select></label>
     <label>Casas simuladas<select id="c-p"><option>50</option><option selected>200</option><option>500</option></select></label>
   </div>
-  <div class="btns"><button class="b" id="c-go">Abrir a casa</button></div>
+  <div class="btns"><button class="b big" id="c-go">🏦 Abrir a casa</button></div>
   <div class="stats">
-    <div class="stat"><b id="c-vol">–</b><span>apostado por rodada</span></div>
-    <div class="stat"><b id="c-mu">–</b><span>seu lucro médio por rodada (μ)</span></div>
-    <div class="stat"><b id="c-sd">–</b><span>quanto uma rodada balança (σ)</span></div>
-    <div class="stat"><b id="c-ror">–</b><span>chance de quebrar, pela fórmula</span></div>
-    <div class="stat"><b id="c-sim">–</b><span>casas que quebraram (simulado)</span></div>
-    <div class="stat"><b id="c-lucro">–</b><span>lucro mediano de quem sobreviveu</span></div>
+    <div class="stat"><span>apostado por rodada</span><b id="c-vol">–</b></div>
+    <div class="stat"><span>seu lucro médio por rodada (μ)</span><b id="c-mu">–</b></div>
+    <div class="stat"><span>quanto uma rodada balança (σ)</span><b id="c-sd">–</b></div>
+    <div class="stat"><span>chance de quebrar, pela fórmula</span><b id="c-ror">–</b></div>
+    <div class="stat"><span>casas que quebraram (simulado)</span><b id="c-sim">–</b></div>
+    <div class="stat"><span>lucro mediano de quem sobreviveu</span><b id="c-lucro">–</b></div>
   </div>
   <div class="plot"><canvas id="c-chart" aria-label="lucro acumulado das casas"></canvas><div class="vline"></div><div class="tip"></div></div>
   <div class="legend"><span><i style="background:var(--s1)"></i>casa que sobreviveu</span><span><i style="background:var(--s2)"></i>casa que quebrou</span><span><i style="background:var(--crit)"></i>banca zerada</span></div>
@@ -162,11 +181,13 @@ table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{border-bottom:1
 </section>
 
 <div class="warn">Este é um simulador educativo. A conclusão dele é que <b>apostar dá prejuízo no longo prazo</b>, com ou sem estratégia. Se o jogo está te fazendo mal, procure ajuda: <a href="https://jogadoresanonimos.com.br">Jogadores Anônimos</a> ou o CVV (188).</div>
-<p class="note">Feito com Python e JavaScript, com auxílio de IA (Claude). Código e dados no <a href="https://github.com/Douglas-At/AnaliseFoguetinho">GitHub</a>.</p>
+<footer class="note">Feito com Python e JavaScript, com auxílio de IA (Claude). Código e dados no <a href="https://github.com/Douglas-At/AnaliseFoguetinho">GitHub</a>.</footer>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
+const brl0 = v => Math.abs(v) >= 1e6 ? "R$ " + (v / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " mi"
+  : v.toLocaleString("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 0});
 const brl = v => v.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
 const pct = v => (v * 100).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + "%";
 const num = id => parseFloat($(id).value);
@@ -275,7 +296,7 @@ let J;
 function novoJogo() {
   const banca = num("j-banca"), base = num("j-base");
   J = {banca, base, saldo: banca, aposta: base, rod: 0, maior: 0, seq: 0, hist: [banca], chips: [], fim: false};
-  $("j-rocket").textContent = "1.00x"; $("j-rocket").className = "rocket";
+  $("j-rocket").textContent = "1.00x"; $("j-rocket").className = "mult"; voo(1, null);
   $("j-msg").textContent = 'Aperte "Lançar" para começar.';
   atualizaJog();
 }
@@ -306,17 +327,58 @@ function desenhaJog() {
     fmtY: brl, refs: [{v: J.banca, cor: css("--ink2"), txt: "banca inicial"}],
     xRot: i => "rodada " + i, tip: i => `rodada ${i}: ${brl(J.hist[i])}`});
 }
+/* tela de voo: curva m(t) = e^(K t), foguete na ponta, saque tracejado, explosão no crash */
+const K = 0.35;
+let VOO = [1, null];
+function voo(m, fim) {
+  VOO = [m, fim];
+  const cv = $("j-voo"), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const alvo = num("j-alvo") || 2, t = Math.log(m) / K;
+  const tMax = Math.max(6, t * 1.15), mMax = Math.max(alvo * 1.3, m * 1.25, 2.2);
+  const L = 46, R = 26, T = 96, B = 46;
+  const X = tt => L + tt / tMax * (W - L - R), Y = mm => H - B - (mm - 1) / (mMax - 1) * (H - T - B);
+  g.font = "12px system-ui"; g.textAlign = "right"; g.fillStyle = "#93a0b8"; g.strokeStyle = "#ffffff12";
+  const passo = [0.25, 0.5, 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000].find(s => (mMax - 1) / s <= 5);
+  for (let v = 1; v <= mMax; v += passo) {
+    const y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke();
+    g.fillText(v.toFixed(v < 10 ? 1 : 0) + "x", L - 6, y + 4);
+  }
+  const pass = m >= alvo, cor = fim === "boom" ? (pass ? css("--ok") : css("--crit")) : pass ? css("--ok") : css("--s1");
+  g.save(); g.setLineDash([6, 5]); g.strokeStyle = "#ffffff55"; g.lineWidth = 1.5;   // linha do saque
+  g.beginPath(); g.moveTo(L, Y(alvo)); g.lineTo(W - R, Y(alvo)); g.stroke(); g.restore();
+  g.textAlign = "right"; g.fillStyle = "#c9d2e3"; g.fillText(`seu saque ${alvo.toFixed(2)}x`, W - R, Y(alvo) - 6);
+  const pts = []; for (let i = 0; i <= 80; i++) { const tt = t * i / 80; pts.push([X(tt), Y(Math.exp(K * tt))]); }
+  if (t > 0) {
+    const grad = g.createLinearGradient(0, T, 0, H - B); grad.addColorStop(0, cor + "66"); grad.addColorStop(1, cor + "00");
+    g.beginPath(); g.moveTo(L, H - B); pts.forEach(p => g.lineTo(...p)); g.lineTo(pts.at(-1)[0], H - B); g.closePath(); g.fillStyle = grad; g.fill();
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p));
+    g.strokeStyle = cor; g.lineWidth = 3.5; g.lineCap = "round"; g.shadowColor = cor; g.shadowBlur = 14; g.stroke(); g.shadowBlur = 0;
+  }
+  if (pass) {   // ponto do saque
+    const tx = X(Math.log(alvo) / K), ty = Y(alvo);
+    g.beginPath(); g.arc(tx, ty, 6, 0, 7); g.fillStyle = css("--ok"); g.fill(); g.strokeStyle = "#0a0f1e"; g.lineWidth = 2; g.stroke();
+    g.textAlign = "center"; g.fillStyle = css("--ok"); g.font = "600 12px system-ui"; g.fillText("sacou ✓", tx, ty + 22);
+  }
+  const [px, py] = t > 0 ? pts.at(-1) : [L, H - B], [qx, qy] = t > 0 ? pts.at(-4) || [L, H - B] : [L - 1, H - B + 1];
+  g.save(); g.translate(px, py); g.font = "34px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+  if (fim === "boom") g.fillText("💥", 0, 0); else { g.rotate(Math.atan2(py - qy, px - qx) + Math.PI / 4); g.fillText("🚀", 0, 0); }
+  g.restore();
+}
 $("j-1").onclick = () => {
   const r = rodada(); if (r === null) return atualizaJog();
-  const alvo = num("j-alvo"), el = $("j-rocket"), dur = Math.min(2500, 500 + 900 * Math.log(r)), t0 = performance.now();
-  $("j-1").disabled = $("j-100").disabled = true; el.className = "rocket";
+  const alvo = num("j-alvo"), el = $("j-rocket"), tFim = Math.log(r) / K;
+  const dur = Math.min(5000, Math.max(700, tFim * 650)), t0 = performance.now();   // voo longo acelera
+  $("j-1").disabled = $("j-100").disabled = true; el.className = "mult"; $("j-msg").textContent = `Subindo… seu saque é em ${alvo.toFixed(2)}x`;
   (function passo(t) {
-    const k = Math.min(1, (t - t0) / dur), v = Math.pow(r, k);
-    el.textContent = "🚀 " + v.toFixed(2) + "x";
+    const k = Math.min(1, (t - t0) / dur), v = Math.exp(K * tFim * k);
+    el.textContent = v.toFixed(2) + "x"; el.className = "mult" + (v >= alvo ? " win" : "");
+    voo(v, null);
     if (k < 1) return requestAnimationFrame(passo);
     const g = r >= alvo;
-    el.textContent = (g ? "✅ " : "💥 ") + r.toFixed(2) + "x"; el.className = "rocket " + (g ? "win" : "boom");
-    $("j-msg").textContent = g ? `Sacou em ${alvo.toFixed(2)}x. O foguete foi até ${r.toFixed(2)}x.` : `Explodiu em ${r.toFixed(2)}x, antes do seu ${alvo.toFixed(2)}x.`;
+    voo(r, "boom"); el.className = "mult " + (g ? "win" : "boom");
+    $("j-msg").textContent = g ? `✅ Sacou em ${alvo.toFixed(2)}x. O foguete explodiu em ${r.toFixed(2)}x.` : `💥 Explodiu em ${r.toFixed(2)}x, antes do seu ${alvo.toFixed(2)}x.`;
     atualizaJog();
   })(t0);
 };
@@ -389,7 +451,7 @@ function quantos(alvos, r) {   // quantos alvos <= r (busca binária)
 $("c-go").onclick = async () => {
   const B = num("c-banca"), m = num("c-margem") / 100, R = +$("c-r").value, NP = +$("c-p").value, bt = $("c-go");
   const pl = plateia(), [mu, sd] = momentos(pl, m), ror = mu > 0 ? Math.exp(-2 * mu * B / (sd * sd)) : 1;
-  $("c-vol").textContent = brl(pl.vol); $("c-mu").textContent = brl(mu); $("c-sd").textContent = brl(sd);
+  $("c-vol").textContent = brl0(pl.vol); $("c-mu").textContent = brl0(mu); $("c-sd").textContent = brl0(sd);
   $("c-ror").textContent = mu > 0 ? pct(Math.min(1, ror)) : "≈100%";
   bt.disabled = true;
   const acum = new Float64Array(NP), morta = new Int32Array(NP).fill(-1), passo = Math.max(1, Math.floor(R / 400));
@@ -403,15 +465,15 @@ $("c-go").onclick = async () => {
     if ((r + 1) % passo === 0) for (let p = 0; p < NV; p++) curvas[p].push(acum[p]);
     if (r % 2000 === 0) { bt.textContent = `Simulando… ${Math.round(100 * r / R)}%`; await pausa(); }
   }
-  bt.disabled = false; bt.textContent = "Abrir a casa";
+  bt.disabled = false; bt.textContent = "🏦 Abrir a casa";
   const vivas = [...acum].filter((_, p) => morta[p] < 0).sort((a, b) => a - b), q = 1 - vivas.length / NP;
   $("c-sim").textContent = pct(q);
-  $("c-lucro").textContent = vivas.length ? brl(vivas[vivas.length >> 1]) : "–";
+  $("c-lucro").textContent = vivas.length ? brl0(vivas[vivas.length >> 1]) : "–";
   const dias = R * 12 / 86400, certeza = mu > 0 ? (2 * sd / mu) ** 2 : Infinity;
   const banca01 = mu > 0 ? Math.log(1000) * sd * sd / (2 * mu) : Infinity;
   $("c-txt").innerHTML = mu <= 0
     ? `Sem margem, sua casa é um passeio aleatório: ela sobe e desce sem rumo, e com tempo suficiente toda casa quebra. <b>${pct(q)}</b> quebraram em ${dias.toFixed(1).replace(".", ",")} dias.`
-    : `Você ganha em média ${brl(mu)} por rodada, mas uma rodada sozinha balança ${brl(sd)}. Só depois de umas <b>${Math.round(certeza).toLocaleString("pt-BR")} rodadas</b> (${(certeza * 12 / 3600).toFixed(0)} h) dá para ter 95% de certeza de que você está no lucro. Para ter só 0,1% de chance de quebrar, a banca precisaria ser de <b>${brl(banca01)}</b>.`;
+    : `Você ganha em média ${brl0(mu)} por rodada, mas uma rodada sozinha balança ${brl0(sd)}. Só depois de umas <b>${Math.round(certeza).toLocaleString("pt-BR")} rodadas</b> (${(certeza * 12 / 3600).toFixed(0)} h) dá para ter 95% de certeza de que você está no lucro. Para ter só 0,1% de chance de quebrar, a banca precisaria ser de <b>${brl0(banca01)}</b>.`;
   const fmtM = v => Math.abs(B) >= 1e5 ? (v / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " mi" : brl(v);
   linhas($("c-chart"), curvas.map((y, p) => ({y, cor: morta[p] >= 0 ? css("--s2") : css("--s1"), w: 1.2, a: .8})), {
     fmtY: fmtM, refs: [{v: -B, cor: css("--crit"), txt: "banca zerada"}],
@@ -423,7 +485,7 @@ $("c-go").onclick = async () => {
 };
 
 novoJogo();
-addEventListener("resize", () => desenhaJog());
+addEventListener("resize", () => { desenhaJog(); voo(...VOO); });
 </script>
 </body>
 </html>
